@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>My Shifts - VolunteerConnect</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f0f4f8;
+            padding: 20px;
+        }
+
+        h1 {
+            text-align: center;
+            color: #176b55;
+        }
+
+        .shift-card {
+            background: white;
+            padding: 20px;
+            margin: 20px auto;
+            max-width: 500px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px #ccc;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>VolunteerConnect</h1>
+    <h2>My Registered Shifts</h2>
+
+    {% for signup in my_signups %}
+        <div class="shift-card">
+            <h3>{{ signup.shift.title }}</h3>
+            <p><strong>Event:</strong> {{ signup.shift.event.title }}</p>
+            <p><strong>Location:</strong> {{ signup.shift.event.location }}</p>
+            <p><strong>Zone:</strong> {{ signup.shift.zone }}</p>
+            <p><strong>Status:</strong> {{ signup.status }}</p>
+            <form method="POST" action="{% url 'cancel_signup' signup.id %}">
+    {% csrf_token %}
+    <button type="submit">Cancel Shift</button>
+</form>
+        </div>
+    {% empty %}
+        <p>You have not joined any shifts yet.</p>
+    {% endfor %}
+
+</body>
+</html>

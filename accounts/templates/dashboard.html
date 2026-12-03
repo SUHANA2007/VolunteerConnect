@@ -1,0 +1,123 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>VolunteerConnect Dashboard</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f0f4f8;
+            margin: 0;
+            padding: 30px;
+        }
+
+        .dashboard {
+            background: white;
+            max-width: 600px;
+            margin: 40px auto;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px #ccc;
+        }
+
+        h1 {
+            color: #176b55;
+            text-align: center;
+        }
+
+        h2 {
+            color: #333;
+        }
+
+        ul {
+            padding: 0;
+            list-style: none;
+        }
+
+        li {
+            margin: 15px 0;
+        }
+
+        a {
+            display: block;
+            background: #176b55;
+            color: white;
+            padding: 13px;
+            text-decoration: none;
+            border-radius: 6px;
+        }
+
+        a:hover {
+            background: #10513f;
+        }
+
+        .logout {
+            background: #c0392b;
+            text-align: center;
+        }
+
+        .logout:hover {
+            background: #922b21;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="dashboard">
+
+    <h1>VolunteerConnect</h1>
+
+    <h2>Welcome, {{ request.user.username }}!</h2>
+
+    <p>Manage your volunteer activities below.</p>
+
+    <h3>Choose an option:</h3>
+
+    <ul>
+        <li>
+            <a href="{% url 'available_shifts' %}">
+                Available Shifts
+            </a>
+        </li>
+
+        <li>
+            <a href="{% url 'my_shifts' %}">
+                My Registered Shifts
+            </a>
+        </li>
+
+        {% if can_manage %}
+        <li>
+            <a href="{% url 'create_event' %}">
+                Create Event
+            </a>
+        </li>
+
+        <li>
+            <a href="{% url 'create_shift' %}">
+                Create Shift
+            </a>
+        </li>
+        {% endif %}
+
+        {% if request.user.is_superuser %}
+        <li>
+            <a href="/admin/">
+                Admin Panel
+            </a>
+        </li>
+        {% endif %}
+
+        <li>
+            <a class="logout" href="{% url 'logout' %}">
+                Logout
+            </a>
+        </li>
+    </ul>
+
+</div>
+
+</body>
+</html>

@@ -1,0 +1,87 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Available Shifts - VolunteerConnect</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f0f4f8;
+            margin: 0;
+            padding: 20px;
+        }
+
+        h1 {
+            text-align: center;
+            color: #176b55;
+        }
+
+        .shift-card {
+            background: white;
+            padding: 20px;
+            margin: 20px auto;
+            max-width: 500px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px #ccc;
+        }
+
+        .message {
+            text-align: center;
+            font-weight: bold;
+            color: green;
+        }
+
+        button {
+            background: #176b55;
+            color: white;
+            padding: 10px 15px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>VolunteerConnect</h1>
+    <h2>Available Volunteer Shifts</h2>
+
+    {% if messages %}
+        {% for message in messages %}
+            <p class="message">{{ message }}</p>
+        {% endfor %}
+    {% endif %}
+
+    {% for shift in shifts %}
+        <div class="shift-card">
+
+            <h3>{{ shift.title }}</h3>
+
+            <p><strong>Event:</strong> {{ shift.event.title }}</p>
+            <p><strong>Location:</strong> {{ shift.event.location }}</p>
+            <p><strong>Zone:</strong> {{ shift.zone }}</p>
+            <p><strong>Start:</strong> {{ shift.start_time }}</p>
+            <p><strong>End:</strong> {{ shift.end_time }}</p>
+            <p><strong>Capacity:</strong> {{ shift.capacity }}</p>
+
+            <form method="POST" action="{% url 'signup_for_shift' shift.id %}">
+                {% csrf_token %}
+                <button type="submit">Sign Up for Shift</button>
+            </form>
+
+        </div>
+
+    {% empty %}
+        <p>No shifts available right now.</p>
+    {% endfor %}
+
+</body>
+</html>
+<script>
+    // Automatically refresh available shifts every 5 seconds
+    setInterval(function() {
+        window.location.reload();
+    }, 5000);
+</script>

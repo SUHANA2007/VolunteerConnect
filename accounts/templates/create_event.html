@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Create Event - VolunteerConnect</title>
+</head>
+<body>
+
+    <h1>Create a New Event</h1>
+
+    <form method="POST">
+        {% csrf_token %}
+        {{ form.as_p }}
+
+        <button type="submit">Create Event</button>
+    </form>
+
+    <a href="{% url 'available_shifts' %}">View Available Shifts</a>
+
+</body>
+</html>
